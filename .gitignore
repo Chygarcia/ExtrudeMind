@@ -1,0 +1,20 @@
+# Entornos y cachés
+.venv/
+__pycache__/
+*.pyc
+~$*
+*.lock
+
+# Datos de la planta: confidenciales, NO se publican
+datos/*
+!datos/LEEME.md
+*.parquet
+*.csv.gz
+colector/datos/
+colector/logs/
+colector/inventario/
+colector/paquetes/
+colector/plcs.txt
+colector/PAUSADO
+colector/PARAR
+analisis/resultados/ciega/pred_*.parquet
