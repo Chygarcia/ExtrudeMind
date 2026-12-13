@@ -78,4 +78,4 @@ Los scripts `0_` a `7_` (`.bat`) automatizan la instalación, la comprobación d
 
 ## Licencia
 
-Pendiente de decidir por los autores.
+MIT (ver LICENSE)
