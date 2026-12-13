@@ -1,0 +1,4 @@
+.venv/
+datos/
+__pycache__/
+resultados/*.parquet
