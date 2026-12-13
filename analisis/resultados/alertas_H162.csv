@@ -1,0 +1,11 @@
+banda;modelo;eventos;anticipados;antelacion_media_m;episodios_alerta;falsas;exhaustividad;precision_episodios;falsas_por_turno_8h;horas_prueba;train_exhaustividad;train_falsas_turno
+mitad_tolerancia;persistencia;120;39;165,0;51;14;0,33;0,73;1,21;92,4;;
+mitad_tolerancia;solo_diam;120;44;176,0;30;8;0,37;0,73;0,69;92,4;;
+mitad_tolerancia;todo;120;81;164,0;116;55;0,68;0,53;4,76;92,4;;
+tercio_tolerancia;persistencia;261;83;170,0;114;29;0,32;0,75;2,51;92,4;;
+tercio_tolerancia;solo_diam;261;79;173,0;62;17;0,3;0,73;1,47;92,4;;
+tercio_tolerancia;todo;261;182;162,0;235;76;0,7;0,68;6,58;92,4;;
+mitad_tolerancia;persistencia (umbral calibrado, s=1.1);120;30;164,0;43;10;0,25;0,77;0,87;92,4;0,07;0,72
+mitad_tolerancia;todo (umbral calibrado, s=1.0);120;81;164,0;116;55;0,68;0,53;4,76;92,4;0,43;1,3
+tercio_tolerancia;persistencia (umbral calibrado, s=1.2);261;41;164,0;77;11;0,16;0,86;0,95;92,4;0,18;1,88
+tercio_tolerancia;todo (umbral calibrado, s=1.1);261;140;157,0;187;43;0,54;0,77;3,72;92,4;0,5;1,44

@@ -1,0 +1,434 @@
+endpoint: opc.tcp://IP_DEL_PLC:4840
+user: ''
+password: ''
+security: ''
+linea: Linia_Extrusio
+publish_interval_ms: 1000
+flush_seconds: 60
+output_dir: ./datos/linia_extrusio
+nodes:
+- name: sp_extrusora_120_zona1
+  node: ns={ns};s="SP_EXTRUSORA_120"."zona1"
+  tipo: Float
+- name: sp_extrusora_120_zona2
+  node: ns={ns};s="SP_EXTRUSORA_120"."zona2"
+  tipo: Float
+- name: sp_extrusora_120_zona3
+  node: ns={ns};s="SP_EXTRUSORA_120"."zona3"
+  tipo: Float
+- name: sp_extrusora_120_zona4
+  node: ns={ns};s="SP_EXTRUSORA_120"."zona4"
+  tipo: Float
+- name: sp_extrusora_120_espera
+  node: ns={ns};s="SP_EXTRUSORA_120"."Espera"
+  tipo: Boolean
+- name: sp_extrusora_120_temperatura_espera
+  node: ns={ns};s="SP_EXTRUSORA_120"."Temperatura_espera"
+  tipo: Float
+- name: sp_extrusora_90_zona1
+  node: ns={ns};s="SP_EXTRUSORA_90"."zona1"
+  tipo: Float
+- name: sp_extrusora_90_zona2
+  node: ns={ns};s="SP_EXTRUSORA_90"."zona2"
+  tipo: Float
+- name: sp_extrusora_90_zona3
+  node: ns={ns};s="SP_EXTRUSORA_90"."zona3"
+  tipo: Float
+- name: sp_extrusora_90_temperatura_espera
+  node: ns={ns};s="SP_EXTRUSORA_90"."temperatura espera"
+  tipo: Float
+- name: pv_extrusora_120_zona1
+  node: ns={ns};s="PV_EXTRUSORA_120"."zona1"
+  tipo: Float
+- name: pv_extrusora_120_zona2
+  node: ns={ns};s="PV_EXTRUSORA_120"."zona2"
+  tipo: Float
+- name: pv_extrusora_120_zona3
+  node: ns={ns};s="PV_EXTRUSORA_120"."zona3"
+  tipo: Float
+- name: pv_extrusora_120_zona4
+  node: ns={ns};s="PV_EXTRUSORA_120"."zona4"
+  tipo: Float
+- name: pv_extrusora_90_zona1
+  node: ns={ns};s="PV_EXTRUSORA_90"."zona1"
+  tipo: Float
+- name: pv_extrusora_90_zona2
+  node: ns={ns};s="PV_EXTRUSORA_90"."zona2"
+  tipo: Float
+- name: pv_extrusora_90_zona3
+  node: ns={ns};s="PV_EXTRUSORA_90"."zona3"
+  tipo: Float
+- name: metros_metros_reales_total
+  node: ns={ns};s="Metros"."Metros_Reales_Total"
+  tipo: Float
+- name: metros_bobina_impresora
+  node: ns={ns};s="Metros"."metros_pixargus"
+  tipo: Float
+- name: metros_bobina_impresora_memoria
+  node: ns={ns};s="Metros"."metros_pixargus_memoria"
+  tipo: Float
+- name: diametros_nominales_diametro_nominal_salida
+  node: ns={ns};s="Diametros_Nominales"."Diametro_Nominal salida"
+  tipo: Float
+- name: diametros_nominales_tolerancia_salida
+  node: ns={ns};s="Diametros_Nominales"."Tolerancia salida +"
+  tipo: Float
+- name: diametros_nominales_tolerancia_salida_2
+  node: ns={ns};s="Diametros_Nominales"."Tolerancia salida -"
+  tipo: Float
+- name: diametros_reales_diametro_cabezal
+  node: ns={ns};s="Diametros_Reales"."Diametro_Cabezal"
+  tipo: Float
+- name: diametros_reales_automatico_beta
+  node: ns={ns};s="Diametros_Reales"."Automatico beta"
+  tipo: Boolean
+- name: diametros_reales_filtrado_beta
+  node: ns={ns};s="Diametros_Reales"."filtrado_beta"
+  tipo: Float
+- name: diametros_reales_diametro_final_filtrado
+  node: ns={ns};s="Diametros_Reales"."diametro_final_filtrado"
+  tipo: Float
+- name: diametros_reales_bultos_medidor
+  node: ns={ns};s="Diametros_Reales"."bultos medidor"
+  tipo: Int32
+- name: diametros_reales_bultos_bobina
+  node: ns={ns};s="Diametros_Reales"."bultos bobina"
+  tipo: Int16
+- name: vel_linea
+  node: ns={ns};s="datos producción"."vel_linea"
+  tipo: Float
+- name: tooltemps_temp_diposit
+  node: ns={ns};s="DB lectura tooltemps"."temperatura dipòsit"
+  tipo: Float
+- name: pressio_vapor
+  node: ns={ns};s="DB lectura tooltemps"."pressió vapor"
+  tipo: Float
+- name: pressio_aire
+  node: ns={ns};s="DB lectura tooltemps"."pressió aire"
+  tipo: Float
+- name: recollides_temp_pou
+  node: ns={ns};s="DB lectura recollides"."temperatura pou"
+  tipo: Float
+- name: recollides_temp_diposit
+  node: ns={ns};s="DB lectura recollides"."temperatura diposit"
+  tipo: Float
+- name: pid_temp_ext_90_zona1_outputs_outputheat
+  node: ns={ns};s="PID_Temp_ext 90_zona1".OutputHeat
+  tipo: Float
+- name: pid_temp_ext_90_zona1_outputs_outputcool
+  node: ns={ns};s="PID_Temp_ext 90_zona1".OutputCool
+  tipo: Float
+- name: pid_temp_ext_90_zona2_outputs_outputheat
+  node: ns={ns};s="PID_Temp_ext 90_zona2".OutputHeat
+  tipo: Float
+- name: pid_temp_ext_90_zona2_outputs_outputcool
+  node: ns={ns};s="PID_Temp_ext 90_zona2".OutputCool
+  tipo: Float
+- name: pid_temp_ext120_zona1_outputs_outputheat
+  node: ns={ns};s="PID_Temp_ext120_zona1".OutputHeat
+  tipo: Float
+- name: pid_temp_ext120_zona1_outputs_outputcool
+  node: ns={ns};s="PID_Temp_ext120_zona1".OutputCool
+  tipo: Float
+- name: pid_temp_ext_90_zona3_outputs_outputheat
+  node: ns={ns};s="PID_Temp_ext 90_zona3".OutputHeat
+  tipo: Float
+- name: pid_temp_ext_90_zona3_outputs_outputcool
+  node: ns={ns};s="PID_Temp_ext 90_zona3".OutputCool
+  tipo: Float
+- name: pid_compact_acumula_sort_outputs_output
+  node: ns={ns};s="PID_Compact_Acumula sort".Output
+  tipo: Float
+- name: pid_compact_acumula_ent_outputs_output
+  node: ns={ns};s="PID_Compact_Acumula ent".Output
+  tipo: Float
+- name: pid_temp_ext120_zona2_outputs_outputheat
+  node: ns={ns};s="PID_Temp_ext120_zona2".OutputHeat
+  tipo: Float
+- name: pid_temp_ext120_zona2_outputs_outputcool
+  node: ns={ns};s="PID_Temp_ext120_zona2".OutputCool
+  tipo: Float
+- name: pid_temp_ext120_zona3_outputs_outputheat
+  node: ns={ns};s="PID_Temp_ext120_zona3".OutputHeat
+  tipo: Float
+- name: pid_temp_ext120_zona3_outputs_outputcool
+  node: ns={ns};s="PID_Temp_ext120_zona3".OutputCool
+  tipo: Float
+- name: pid_temp_vapor_outputs_outputheat
+  node: ns={ns};s="PID_Temp_vapor".OutputHeat
+  tipo: Float
+- name: pid_temp_vapor_outputs_outputcool
+  node: ns={ns};s="PID_Temp_vapor".OutputCool
+  tipo: Float
+- name: pid_temp_ext120_zona4_outputs_outputheat
+  node: ns={ns};s="PID_Temp_ext120_zona4".OutputHeat
+  tipo: Float
+- name: pid_temp_ext120_zona4_outputs_outputcool
+  node: ns={ns};s="PID_Temp_ext120_zona4".OutputCool
+  tipo: Float
+- name: pid_compact_nivell_tub_outputs_output
+  node: ns={ns};s="PID_Compact_nivell tub".Output
+  tipo: Float
+- name: speed_feedback_acumula_ent
+  node: ns={ns};s="Speed Feedback Acumula ent"
+  tipo: Int32
+- name: current_acumula_ent
+  node: ns={ns};s="Current Acumula ent"
+  tipo: Int32
+- name: speed_feedback_eruga_ent
+  node: ns={ns};s="Speed Feedback Eruga ent"
+  tipo: Int32
+- name: current_eruga_ent
+  node: ns={ns};s="Current Eruga ent"
+  tipo: Int32
+- name: speed_feedback_ext120
+  node: ns={ns};s="Speed Feedback Ext120"
+  tipo: Int32
+- name: run_ext120
+  node: ns={ns};s="Run Ext120"
+  tipo: Boolean
+- name: run_ext90
+  node: ns={ns};s="Run Ext90"
+  tipo: Boolean
+- name: d1_gaugestatus
+  node: ns={ns};s="D1_GaugeStatus"
+  tipo: Byte
+- name: d1_xdiam
+  node: ns={ns};s="D1_XDiam"
+  tipo: UInt32
+- name: d1_ydiam
+  node: ns={ns};s="D1_YDiam"
+  tipo: UInt32
+- name: speed_feedback_ext90
+  node: ns={ns};s="Speed Feedback Ext90"
+  tipo: Int32
+- name: speed_feedback_eruga_sort
+  node: ns={ns};s="Speed Feedback Eruga sort"
+  tipo: Int32
+- name: speed_feedback_acumula_sort
+  node: ns={ns};s="Speed Feedback Acumula sort"
+  tipo: Int32
+- name: current_acumula_sort
+  node: ns={ns};s="Current Acumula sort"
+  tipo: Int32
+- name: kg_eruga_sortida
+  node: ns={ns};s="kg eruga sortida"
+  tipo: Float
+- name: d1_lumpcount
+  node: ns={ns};s="D1_LumpCount"
+  tipo: UInt16
+- name: d1_neckcount
+  node: ns={ns};s="D1_NeckCount"
+  tipo: UInt16
+- name: p_reset_metres_augi
+  node: ns={ns};s="P reset_metres_Augi"
+  tipo: Boolean
+- name: avisos_2
+  node: ns={ns};s="avisos_2"
+  tipo: Int16
+- name: fallos_spark_tester_sort
+  node: ns={ns};s="_fallos_spark_tester sort"
+  tipo: Int16
+- name: rampa_linea
+  node: ns={ns};s="_salida_rampa_linea"
+  tipo: Float
+- name: rampa_ext90
+  node: ns={ns};s="_salida_rampa_ext90 cober"
+  tipo: Float
+- name: rampa_ext120
+  node: ns={ns};s="_salida_rampa_ext120 aill"
+  tipo: Float
+- name: servo_linea
+  node: ns={ns};s="_servo_linea"
+  tipo: Float
+- name: servo_ext90
+  node: ns={ns};s="_servo_extrusora_90 cober"
+  tipo: Float
+- name: servo_ext120
+  node: ns={ns};s="_servo_extrusora_120 aill"
+  tipo: Float
+- name: avisos
+  node: ns={ns};s="avisos"
+  tipo: Int16
+- name: alarmes_termics_ventiladors_motors
+  node: ns={ns};s="alarmes tèrmics ventiladors motors"
+  tipo: Int16
+- name: alarmes_temperatura_motors
+  node: ns={ns};s="alarmes temperatura motors"
+  tipo: Int16
+- name: alarmes_variadors
+  node: ns={ns};s="alarmes variadors"
+  tipo: Int16
+- name: amp_oruga_salida
+  node: ns={ns};s="_amp_oruga_salida"
+  tipo: Float
+- name: amp_ext90_cober
+  node: ns={ns};s="_amp_ext90 cober"
+  tipo: Float
+- name: rpm_ext90
+  node: ns={ns};s="_rpm_ext90 cober"
+  tipo: Float
+- name: amp_ext120_aill
+  node: ns={ns};s="_amp_ext120 aill"
+  tipo: Float
+- name: rpm_ext120
+  node: ns={ns};s="_rpm_ext120 aill"
+  tipo: Float
+- name: paro_sobrepresion_ext120
+  node: ns={ns};s="bit paro sobrepresión ext120 aill"
+  tipo: Boolean
+- name: paro_sobrepresion_ext90
+  node: ns={ns};s="bit paro sobrepresión ext90 cober"
+  tipo: Boolean
+- name: linea_en_marcha
+  node: ns={ns};s="bit auxiliar linea"
+  tipo: Boolean
+- name: avisos_termic_columnes
+  node: ns={ns};s="avisos tèrmic columnes"
+  tipo: Int16
+- name: fallos_spark_tester_ent
+  node: ns={ns};s="_fallos_spark_tester ent"
+  tipo: Int16
+- name: bit_avis_diametre_inferior
+  node: ns={ns};s="bit avís diàmetre inferior"
+  tipo: Boolean
+- name: servo_master
+  node: ns={ns};s="_servo_master"
+  tipo: Float
+- name: amp_oruga_entrada
+  node: ns={ns};s="_amp _eruga_entrada"
+  tipo: Float
+- name: alarmas_5
+  node: ns={ns};s="alarmas_5"
+  tipo: Int16
+- name: dynisco_presion_ext_120_aill
+  node: ns={ns};s="_Dynisco presion ext_120 aill"
+  tipo: Float
+- name: dynisco_presion_ext_90_cober
+  node: ns={ns};s="_Dynisco presion ext_90 cober"
+  tipo: Float
+- name: avisos_intensitat
+  node: ns={ns};s="avisos intensitat"
+  tipo: Int16
+- name: temperatura_masa_ext120_aill
+  node: ns={ns};s="temperatura masa ext120 aill"
+  tipo: Float
+- name: temperatura_masa_ext90_cober
+  node: ns={ns};s="temperatura masa ext90 cober"
+  tipo: Float
+- name: display_kg_siwarex_ent
+  node: ns={ns};s="display kg siwarex ent"
+  tipo: Float
+- name: display_kg_siwarex_sort
+  node: ns={ns};s="display kg siwarex sort"
+  tipo: Float
+- name: bit_avis_diametre_superior
+  node: ns={ns};s="bit avís diàmetre superior"
+  tipo: Boolean
+- name: temp_bobinat_acu_ent
+  node: ns={ns};s="temp bobinat acu ent"
+  tipo: Float
+- name: temp_bobinat_acu_sort
+  node: ns={ns};s="temp bobinat acu sort"
+  tipo: Float
+- name: temp_bobinat_eruga_ent
+  node: ns={ns};s="temp bobinat eruga ent"
+  tipo: Float
+- name: temp_bobinat_eruga_sort
+  node: ns={ns};s="temp bobinat eruga sort"
+  tipo: Float
+- name: temp_bobinat_ext120_aill
+  node: ns={ns};s="temp bobinat ext120 aill"
+  tipo: Float
+- name: temp_roda_davant_ext120_aill
+  node: ns={ns};s="temp roda davant ext120 aill"
+  tipo: Float
+- name: avisos_zones_calefaccions
+  node: ns={ns};s="avisos zones calefaccions"
+  tipo: Int16
+- name: avisos_altres_termics
+  node: ns={ns};s="avisos altres tèrmics"
+  tipo: Int16
+- name: consigna_vapor
+  node: ns={ns};s="preset vapor"
+  tipo: Float
+- name: vapor
+  node: ns={ns};s="vapor"
+  tipo: Float
+- name: rpm_bomba1
+  node: ns={ns};s="_rpm bomba1"
+  tipo: Float
+- name: amp_bomba1
+  node: ns={ns};s="_amp bomba1"
+  tipo: Float
+- name: consigna_nivell_tub
+  node: ns={ns};s="preset nivell"
+  tipo: Float
+- name: nivell
+  node: ns={ns};s="nivell"
+  tipo: Float
+- name: bit_avis_nivell_tub_max
+  node: ns={ns};s="bit avis nivell tub max"
+  tipo: Boolean
+- name: temp_tub
+  node: ns={ns};s="temp tub"
+  tipo: Float
+- name: alarmes_tooltemps
+  node: ns={ns};s="alarmes tooltemps"
+  tipo: Byte
+- name: rpm_oruga_sortida
+  node: ns={ns};s="_vel_oruga_sortida"
+  tipo: Float
+- name: obrir_vapor
+  node: ns={ns};s="obrir vapor"
+  tipo: Boolean
+- name: tancar_vapor
+  node: ns={ns};s="tancar vapor"
+  tipo: Boolean
+- name: alarmes_periferics
+  node: ns={ns};s="alarmes perifèrics"
+  tipo: UInt16
+- name: alarmes_emergencies_1
+  node: ns={ns};s="alarmes emergencies_1"
+  tipo: UInt16
+- name: alarmes_emergencies_2
+  node: ns={ns};s="alarmes emergencies_2"
+  tipo: UInt16
+- name: acumula_entrada
+  node: ns={ns};s="%acumula entrada"
+  tipo: Float
+- name: acumula_sort
+  node: ns={ns};s="%acumula sort"
+  tipo: Float
+- name: bit_avis_nivell_tub_min
+  node: ns={ns};s="bit avis nivell tub mín"
+  tipo: Boolean
+- name: avisos_3
+  node: ns={ns};s="avisos_3"
+  tipo: Int16
+- name: avisos_4
+  node: ns={ns};s="avisos 4"
+  tipo: Int16
+- name: bit_avis_fotos_nok
+  node: ns={ns};s="bit avis fotos NOK"
+  tipo: Boolean
+- name: bit_augi_fallo_spark_tester_entrada
+  node: ns={ns};s="bit AUGI fallo spark tester entrada"
+  tipo: Boolean
+- name: bit_augi_fallo_spark_tester_sortida
+  node: ns={ns};s="bit AUGI fallo spark tester sortida"
+  tipo: Boolean
+- name: bit_augi_detector_bultos_salida
+  node: ns={ns};s="bit AUGI detector bultos salida"
+  tipo: Boolean
+- name: bultos_medidor_actual
+  node: ns={ns};s="Bultos medidor actual"
+  tipo: Int16
+- name: spark_tester_ent_on
+  node: ns={ns};s="engegar spark ent"
+  tipo: Boolean
+- name: spark_tester_sort_on
+  node: ns={ns};s="engegar spark sort"
+  tipo: Boolean
+batch_size: 50
+timeout_s: 30

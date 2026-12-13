@@ -1,0 +1,52 @@
+COLECTOR OPC UA - PLC IP_DEL_PLC
+================================
+
+Requisitos
+- PC con Windows y Python 3.10 o superior (python.org, marcar "Add Python to PATH").
+- El PC debe llegar al PLC por red. El PLC esta en la red RED_DEL_PLC
+  (mascara 255.255.254.0, rango RANGO_DE_LA_RED). Si el PC esta en
+  otra red, el gateway PASARELA y los firewalls deben permitir el puerto TCP 4840.
+
+Pasos (doble clic en cada .bat, en orden)
+0_instalar.bat        Instala las librerias (solo la primera vez).
+1_comprobar_plc.bat   Comprueba la conexion y genera
+                      inventario\config_linia_extrusio.yaml con TODAS las variables.
+                      Debe salir "LISTO". Si no, enviar el mensaje de error.
+python filtrar_config.py
+                      Genera inventario\config_proceso.yaml con ~180 variables de
+                      proceso. NECESARIO: el PLC solo admite un numero pequeno de
+                      variables monitorizadas (BadTooManyMonitoredItems) y ese cupo
+                      se comparte con HMI/SCADA. Para cambiar la seleccion, editar
+                      las listas al principio de filtrar_config.py, o marcar
+                      "No" en la columna "¿Mantener?" de variables_capturadas.xlsx
+                      (filtrar_config.py lo lee). Despues: 4_parar.bat y volver
+                      a arrancar la captura.
+2_capturar.bat        Captura datos (usa config_proceso.yaml si existe).
+                      Log en logs\collector.log.
+4_parar.bat           Para la captura limpiamente (cierra la sesion OPC UA).
+                      Usarlo siempre en vez de matar el proceso: si se mata, el
+                      PLC retiene las suscripciones ~5 min y al rearrancar
+                      rechaza variables (BadTooManyMonitoredItems). Dejarlo funcionando dias. Ctrl+C para parar.
+                      Datos en la carpeta datos\
+3_generar_excel.bat   Crea:
+                      dataset.csv/.parquet         una fila por segundo
+                      dataset_metros.csv/.parquet  una fila por metro de cable,
+                          cada sensor desplazado segun posiciones.yaml
+                      alarmas_eventos.csv          cada aviso HMI con inicio, fin,
+                          texto y metro de cable afectado (usa HMIAlarms.xlsx)
+                      resumen_bobinas.csv          defectos por km de cada bobina
+                      Columnas calculadas: metro, bobina, metro_bobina, producto,
+                      d1_xdiam_mm/d1_ydiam_mm, ovalidad_mm, contadores *_inc,
+                      alarmas_activas y una columna 0/1 por aviso (al###_...).
+
+Archivos
+collector.py          Colector (solo LECTURA, no modifica el PLC).
+inventario.py         Comprobacion y generacion automatica de configuracion.
+preparar_dataset.py   Convierte los datos capturados en tabla.
+config.yaml           Configuracion manual alternativa con las 36 variables del DB.
+                      Si se usa, cambiar "db:" por el nombre real del DB en TIA Portal.
+plcs.txt              IP del PLC a comprobar.
+
+Opcional: quitar variables
+Editar inventario\config_linia_extrusio.yaml y borrar el bloque completo
+(- name / node / tipo) de las variables que no interesen.

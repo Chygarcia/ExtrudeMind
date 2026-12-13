@@ -1,0 +1,53 @@
+# Posición de cada sensor a lo largo de la línea, en METROS respecto al CUENTAMETROS.
+#
+# Sirve para la vista "por metro" del dataset: lo que mide un sensor situado D metros
+# ANTES del cuentametros corresponde al metro de cable que el cuentametros contará
+# D metros después. Así, en una misma fila (un mismo metro de cable, tal como lo
+# cuenta la máquina) quedan juntos lo que pasaba en el cabezal, el talco, el spark
+# tester, el medidor de diámetro...
+#
+# Convención: distancia NEGATIVA = el sensor está ANTES del cuentametros.
+#
+# "patron" es una expresión regular sobre el nombre de la variable en los datos
+# (columna "Nombre en datos" del Excel). Gana el PRIMER patrón que coincide.
+# Las variables que no coinciden con ninguno se quedan en 0 (en el cuentametros).
+#
+# Distancias facilitadas por planta el 15/11/2026.
+
+referencia: "cuentametros"
+
+posiciones:
+  - nombre: Spark tester entrada (170 m antes del cuentametros)
+    patron: "spark_tester_ent"
+    metros: -170
+
+  - nombre: Talco / cámaras Keyence (168 m antes del cuentametros)
+    patron: "fotos"
+    metros: -168
+
+  - nombre: Medidor de diámetro y bultos salida (3 m antes del cuentametros)
+    patron: "^d1_|ovalidad|desviacion_diametro|fuera_tolerancia|diametro_cabezal|diametro_final|bultos|diametre"
+    metros: -3
+
+  - nombre: Cabezal (165 m antes del cuentametros). Se aplica a ambas extrusoras.
+    patron: "ext120|extrusora_120|ext_120|ext90|extrusora_90|ext_90"
+    metros: -165
+
+  - nombre: Spark tester salida (5 m antes del cuentametros)
+    patron: "spark_tester_s"
+    metros: -5
+
+  # --- Tubo de vulcanización (vapor) ---
+  # El vapor no actúa en un punto: cada metro de cable pasa minutos dentro del tubo.
+  # Cuando se conozcan las distancias, sustituir "metros: null" por
+  #     tramo: [-ENTRADA, -SALIDA]
+  # (metros antes del cuentametros de la entrada y de la salida del tubo; p.ej.
+  #  tramo: [-160, -20]). Entonces cada metro de cable recibe la MEDIA de estas
+  # variables durante su paso por el tubo, y se añade la columna
+  # tiempo_residencia_tubo_s (segundos que ese metro estuvo dentro del tubo).
+  # Con metros: null estas variables NO entran en la vista por metro (mejor que
+  # alinearlas con una posición inventada); siguen en la vista por tiempo.
+  - nombre: Tubo de vulcanización / vapor (PENDIENTE distancias de entrada y salida)
+    patron: "nivell|temp_tub|vapor"
+    metros: null
+    columna_residencia: tiempo_residencia_tubo_s

@@ -1,0 +1,3 @@
+objetivo;positivos;n;AUC_isolation_forest;AUC_mahalanobis;AUC_regla_diametro
+fuera_banda_mitad_tol;6706;161260;0,527;0,485;0,509
+cambio_grande_p95;3311;161260;0,855;0,735;0,84

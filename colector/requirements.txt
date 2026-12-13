@@ -1,0 +1,6 @@
+asyncua
+pandas
+pyarrow
+pyyaml
+openpyxl
+numpy
